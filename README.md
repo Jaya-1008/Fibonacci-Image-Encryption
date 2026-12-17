@@ -1,370 +1,204 @@
-\# Fibonacci Neural Network Based Image Encryption Using Six-Dimensional Chaotic Maps
+# Fibonacci Neural Network Based Image Encryption Using Six-Dimensional Chaotic Maps
 
+##  Project Overview
 
+This project implements an image encryption and decryption system using a six-dimensional chaotic system, Fibonacci-based permutation, and Fibonacci Q-matrix diffusion.
 
-A MATLAB-based image encryption and decryption project that combines a six-dimensional chaotic system, Fibonacci-initialized neural-network selector, and Fibonacci Q-matrix diffusion to transform grayscale images.
+The system aims to improve image encryption by combining chaotic-map-based pixel permutation with Fibonacci-based diffusion techniques. A MATLAB graphical user interface (GUI) is also provided to demonstrate the encryption and decryption process.
 
+##  Project Objectives
 
+- To implement image encryption and decryption using six-dimensional chaotic maps.
+- To apply Fibonacci-based permutation for pixel rearrangement.
+- To use Fibonacci Q-matrix diffusion for modifying pixel values.
+- To evaluate the encrypted images using statistical analysis.
+- To develop a MATLAB GUI for demonstrating the system.
 
-\##  Project Overview
+##  Technologies Used
 
+- **Programming Language:** MATLAB
+- **Numerical Methods:** MATLAB ODE45 solver
+- **Image Processing:** MATLAB Image Processing functions
+- **Algorithms and Concepts:**
+  - Six-dimensional chaotic system
+  - Fibonacci Q-matrix
+  - Neural-network-based selection mechanism
+  - Image permutation and diffusion
+  - Histogram analysis
+  - NPCR and UACI analysis
 
+##  System Workflow
 
-This project explores an image encryption technique that combines chaotic maps and Fibonacci-based mathematical operations to improve image scrambling and diffusion.
+The project follows these major steps:
 
+1. **Input Image:** Load the original grayscale image.
+2. **Chaotic Sequence Generation:** Generate chaotic sequences using a six-dimensional chaotic system.
+3. **Pixel Permutation:** Rearrange image pixels using the generated permutation.
+4. **Fibonacci-Based Selection:** Use the Fibonacci-initialized neural-network selector to determine the Q-matrix index.
+5. **Diffusion:** Apply Fibonacci Q-matrix-based diffusion to modify pixel values.
+6. **Encrypted Image:** Generate the encrypted image.
+7. **Decryption:** Reverse the encryption operations to reconstruct the original image.
 
+##  Project Components
 
-The system encrypts grayscale images through a sequence of permutation and diffusion operations. The corresponding decryption process reverses these operations to reconstruct the original image.
-
-
-
-A Fibonacci-initialized neural-network selector is incorporated into the encryption framework to support the selection process.
-
-
-
-\##  Objectives
-
-
-
-\- Implement image encryption and decryption using MATLAB.
-
-\- Apply a six-dimensional chaotic system for generating chaotic sequences.
-
-\- Use Fibonacci-based operations for image permutation and diffusion.
-
-\- Incorporate a Fibonacci-initialized neural-network selector.
-
-\- Evaluate encryption performance using image analysis metrics.
-
-\- Develop a graphical user interface for demonstrating encryption and decryption.
-
-
-
-\##  Technologies Used
-
-
-
-\- \*\*MATLAB\*\* – Core implementation and simulation
-
-\- \*\*Six-Dimensional Chaotic System\*\* – Chaotic sequence generation
-
-\- \*\*Fibonacci Q-Matrix\*\* – Image diffusion
-
-\- \*\*Neural Network Concepts\*\* – Fibonacci-initialized selector with fixed weights in the main encryption implementation
-
-\- \*\*MATLAB GUI\*\* – Interactive encryption and decryption demonstration
-
-
-
-\##  Encryption and Decryption Workflow
-
-
-
-\### Encryption Process
-
-
-
-1\. Load the input grayscale image.
-
-2\. Generate chaotic sequences using the six-dimensional chaotic system.
-
-3\. Generate permutation information for rearranging image pixels.
-
-4\. Apply the Fibonacci-initialized neural-network selector.
-
-5\. Perform diffusion using the Fibonacci Q-matrix.
-
-6\. Generate the encrypted image.
-
-
-
-\### Decryption Process
-
-
-
-1\. Load the encrypted image.
-
-2\. Reverse the diffusion operation.
-
-3\. Apply the inverse permutation.
-
-4\. Reconstruct the original grayscale image.
-
-5\. Compare the decrypted image with the original image.
-
-
-
-\##  Main Components
-
-
-
-| Component | Description |
-
+| File / Component | Description |
 |---|---|
+| `Encrypt.m` | Main image encryption implementation |
+| `Decrypt.m` | Main image decryption implementation |
+| `fibonacci_nn_qindex.m` | Fibonacci-initialized neural-network selector |
+| `generate_key_permutation.m` | Separate key permutation implementation |
+| `Fibonacci_Image_Encryption_Complete_UI.m` | Main graphical user interface |
+| `Image_Encryption_Demo_UI.m` | Additional GUI demonstration |
+| `experiment_Histogram.m` | Histogram analysis |
+| `experiment_NPCR_UACI.m` | NPCR and UACI evaluation |
+| `experiment_Qpower.m` | Q-matrix power analysis |
+| `experiment_key_sensitivity.m` | Key sensitivity experiment |
+| `compare_fibonacci_initialization.m` | Comparison of Fibonacci initialization approaches |
+| `test_key_functions.m` | Key-function testing |
 
-| Six-Dimensional Chaotic System | Generates chaotic sequences used in the encryption framework. |
+## 📊 Performance Evaluation
 
-| Fibonacci Q-Matrix | Supports the diffusion stage. |
+The encryption system is evaluated using the following measures:
 
-| Neural-Network Selector | Uses Fibonacci initialization and fixed weights in the main implementation. |
+- **Histogram Analysis:** Examines the distribution of pixel intensities.
+- **Information Entropy:** Measures the randomness of the encrypted image.
+- **NPCR:** Measures the number of pixel changes between encrypted images when the input changes.
+- **UACI:** Measures the average intensity difference between encrypted images.
+- **Key Sensitivity:** Examines how changes in key values affect the encrypted output.
+- **MSE:** Measures the reconstruction error between the original and decrypted images.
 
-| Pixel Permutation | Rearranges image pixel positions. |
+### Experimental Observations
 
-| Encryption and Decryption | Performs the forward and reverse image transformations. |
+The following observations were obtained in the tested experiments:
 
-| MATLAB GUI | Provides an interactive interface for demonstrating the system. |
+| Evaluation Metric | Experimental Observation |
+|---|---|
+| MSE | 0 in tested reconstruction cases |
+| Encrypted Image Entropy | Approximately 7.999 bits |
+| Average NPCR | Approximately 99.615% across tested round configurations |
 
+These values represent experimental observations from the project tests and should not be interpreted as proof of cryptographic security.
 
+##  Graphical User Interface
 
-\##  Performance Evaluation
+The project includes a MATLAB GUI that allows users to interact with the image encryption and decryption system.
 
+The interface supports image selection, encryption, decryption, and visualization of the corresponding outputs.
 
-
-The project evaluates encryption performance using the following metrics:
-
-
-
-\- \*\*Histogram Analysis:\*\* Examines the pixel intensity distribution of encrypted images.
-
-\- \*\*Information Entropy:\*\* Measures the randomness of encrypted image intensity values.
-
-\- \*\*NPCR (Number of Pixels Change Rate):\*\* Measures changes in encrypted images when a small change is introduced in the input.
-
-\- \*\*UACI (Unified Average Changing Intensity):\*\* Measures the average intensity difference between encrypted images.
-
-\- \*\*Key Sensitivity Analysis:\*\* Studies how changes in encryption keys affect the encrypted output.
-
-\- \*\*MSE (Mean Squared Error):\*\* Measures the difference between the original and decrypted images.
-
-
-
-\### Experimental Observations
-
-
-
-Based on the experiments conducted:
-
-
-
-\- Exact reconstruction of the original image was achieved in the tested encryption-decryption cases (MSE = 0).
-
-\- Encrypted image entropy was approximately 7.999 bits.
-
-\- Average NPCR was approximately 99.615% across the tested round configurations.
-
-
-
-\*Note: These values are experimental observations from the project report and are not a guarantee of cryptographic security.\*
-
-
-
-\##  Project Interface
-
-
-
-The project includes a MATLAB graphical user interface to demonstrate the image encryption and decryption process.
-
-
-
-The interface supports:
-
-\- Loading input images.
-
-\- Performing image encryption.
-
-\- Viewing encrypted images.
-
-\- Performing decryption.
-
-\- Comparing original and decrypted images.
-
-
-
-\## 📁 Repository Structure
-
-
+## 📁 Repository Structure
 
 ```text
-
 Fibonacci-Image-Encryption/
-
 │
-
-├── src/                  # Core encryption and decryption code
-
-├── gui/                  # MATLAB graphical interface
-
-├── experiments/          # Performance evaluation scripts
-
-├── images/               # Sample input images
-
-├── results/              # Experimental outputs and graphs
-
-├── docs/                 # Project report and presentation
-
+├── docs/
+│   ├── Project_Report.pdf
+│   └── Project_Presentation.pptx
 │
-
+├── experiments/
+│   ├── experiment_Histogram.m
+│   ├── experiment_NPCR_UACI.m
+│   ├── experiment_Qpower.m
+│   ├── experiment_key_sensitivity.m
+│   ├── compare_fibonacci_initialization.m
+│   └── test_key_functions.m
+│
+├── gui/
+│   └── Fibonacci_Image_Encryption_Complete_UI.m
+│
+├── images/
+│   ├── lena_gray.png
+│   ├── baboon.png
+│   └── peppers.png
+│
+├── results/
+│   └── Experimental results, graphs and output images
+│
+├── src/
+│   ├── Encrypt.m
+│   ├── Decrypt.m
+│   ├── fibonacci_nn_qindex.m
+│   └── generate_key_permutation.m
+│
 └── README.md
-
 ```
 
+##  How to Run the Project
 
+### Prerequisites
 
-\## ▶️ How to Run
+- MATLAB installed on your computer.
+- Required MATLAB image-processing functions.
+- All project source files and supporting image files.
 
+### Steps
 
+1. Clone the repository:
 
-\### Prerequisites
+   ```bash
+   git clone https://github.com/Jaya-1008/Fibonacci-Image-Encryption.git
+   ```
 
+2. Open the downloaded project folder in MATLAB.
 
+3. Add the project folders and required files to the MATLAB path.
 
-\- MATLAB
+4. Navigate to the `gui` folder.
 
-\- MATLAB image processing functions
+5. Run the main GUI:
 
-\- Required project source files
+   ```matlab
+   Fibonacci_Image_Encryption_Complete_UI
+   ```
 
+6. Select an input image and perform encryption and decryption using the interface.
 
+**Note:** The exact MATLAB path setup and required dependencies may vary depending on your MATLAB installation.
 
-\### Steps
+##  Experiments
 
+The project includes experiments to evaluate:
 
+- Original and encrypted image histograms.
+- Information entropy.
+- NPCR and UACI values.
+- Q-matrix power analysis.
+- Key sensitivity.
+- Fibonacci initialization comparison.
+- Key-function testing.
 
-1\. Clone the repository:
+The experimental graphs and output images are available in the [`results`](results/) folder.
 
+##  Limitations
 
+- The main encryption implementation uses fixed neural-network weights rather than a trained neural network.
+- The experimental results are limited to the tested images and configurations.
+- Further analysis is required to evaluate the effective key space, resistance to different attacks, and practical cryptographic security.
+- Additional testing is necessary before considering the system suitable for real-world security applications.
 
-&#x20;  ```bash
+##  Future Enhancements
 
-&#x20;  git clone https://github.com/Jaya-1008/Fibonacci-Image-Encryption.git
+- Improve the neural-network-based selection mechanism.
+- Evaluate the algorithm using a larger collection of images.
+- Perform additional security and key-space analysis.
+- Improve the graphical user interface.
+- Optimize the encryption and decryption execution time.
 
-&#x20;  ```
+##  Contributors
 
+This project was collaboratively developed by:
 
+- **Jayasree Narahari**
+- **Mahalakshmi**
 
-2\. Open MATLAB.
+Both contributors worked collaboratively on the design and development of the image encryption and decryption system.
 
+##  Project Documentation
 
+- [Project Report](docs/)
+- [Project Presentation](docs/)
+- [Experimental Results](results/)
 
-3\. Navigate to the downloaded project directory.
+##  License
 
-
-
-4\. Add the project folders and required subfolders to the MATLAB path.
-
-
-
-5\. Open the main MATLAB GUI file:
-
-
-
-&#x20;  ```matlab
-
-&#x20;  Fibonacci\_Image\_Encryption\_Complete\_UI
-
-&#x20;  ```
-
-
-
-6\. Load a grayscale input image.
-
-
-
-7\. Run the encryption process.
-
-
-
-8\. View the encrypted image and perform decryption to reconstruct the original image.
-
-
-
-\*The repository structure and main entry point should be checked against the final uploaded files before running.\*
-
-
-
-\##  Experiments
-
-
-
-The project includes experiments for:
-
-
-
-\- Histogram analysis
-
-\- NPCR and UACI evaluation
-
-\- Q-matrix power analysis
-
-\- Key sensitivity analysis
-
-\- Fibonacci initialization comparison
-
-\- Testing key generation functions
-
-
-
-These experiments help examine the behavior and performance of the proposed encryption framework.
-
-
-
-\##  Limitations
-
-
-
-\- The main neural-network selector uses fixed weights and is not trained as part of the primary encryption process.
-
-\- The experimental results do not establish resistance to all known cryptographic attacks.
-
-\- The effective seed space and key-management approach require further improvement.
-
-\- Additional security analysis and testing are necessary before considering practical deployment.
-
-
-
-\##  Future Enhancements
-
-
-
-\- Improve the encryption key generation and key space.
-
-\- Explore trainable neural-network-based selection methods.
-
-\- Perform additional cryptographic security analysis.
-
-\- Extend the implementation to color images.
-
-\- Optimize execution time for larger images.
-
-\- Improve the graphical interface and usability.
-
-
-
-\##  Contributors
-
-
-
-\- \*\*Jayasree Narahari\*\*
-
-\- \*\*J M Mahalakshmi\*\*
-
-
-
-This project was collaboratively developed as part of our academic project.
-
-
-
-\##  Documentation
-
-
-
-The project report and presentation are available in the `docs/` directory.
-
-
-
-\##  License
-
-
-
-This project is intended for academic and educational purposes.
+This project was developed for academic and educational purposes.
 
